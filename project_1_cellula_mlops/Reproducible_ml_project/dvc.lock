@@ -47,11 +47,11 @@ stages:
       config/params.yaml:
         seed: 42
         train:
-          model: random_forest
+          model: gradient_boosting
           log_target: true
           random_forest:
-            n_estimators: 100
-            max_depth: 10
+            n_estimators: 300
+            max_depth:
           gradient_boosting:
             n_estimators: 200
             learning_rate: 0.1
@@ -59,11 +59,11 @@ stages:
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: 4985ee453d1c6acf5fb2794d85ab269c
-      size: 6142016
+      md5: 5526c773394d5f8dde284936ce8a85d0
+      size: 266695
     - path: models/run_id.txt
       hash: md5
-      md5: b5def754609dea60f64a1a3b3c3cd234
+      md5: cc3a1d26fbd92e73b337538c3659c9d0
       size: 32
   evaluate:
     cmd: python src/evaluate.py
@@ -74,11 +74,11 @@ stages:
       size: 128537
     - path: models/model.pkl
       hash: md5
-      md5: 4985ee453d1c6acf5fb2794d85ab269c
-      size: 6142016
+      md5: 5526c773394d5f8dde284936ce8a85d0
+      size: 266695
     - path: models/run_id.txt
       hash: md5
-      md5: b5def754609dea60f64a1a3b3c3cd234
+      md5: cc3a1d26fbd92e73b337538c3659c9d0
       size: 32
     - path: src/evaluate.py
       hash: md5
@@ -87,9 +87,9 @@ stages:
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: 0862a036eca08dc918a4383a543a461c
-      size: 116
+      md5: 15df55d023de846c1da6eda0df019fda
+      size: 118
     - path: reports/predicted_vs_actual.png
       hash: md5
-      md5: 3598263fb033e09532a2640b9032f4be
-      size: 43029
+      md5: 5f8a5649fc484d0071e4ad747915aa05
+      size: 42562

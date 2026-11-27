@@ -26,6 +26,7 @@
 | 20 | `metrics.json` and the plot use `cache: false` (stored in Git); data and models are stored by DVC | Metrics are tiny and useful to see in Git/GitHub and to compare across commits with `dvc metrics diff`. Data and models are large, so DVC keeps them. |
 | 21 | Local DVC remote in a folder **outside** the repo (`~/dvc_storage/cellula_week9`) | Acts like separate storage (as a cloud bucket would) without needing an account. Outside the repo, so Git never sees it. The mentor gets the data from Kaggle and recreates everything with `dvc repro`. |
 | 22 | `git_dirty` tag only checks `src/` | During `dvc exp run`, `params.yaml` and `dvc.lock` are always modified, so checking everything would mark every run dirty. Params are already logged as MLflow params and data by md5, so uncommitted *code* is the case to warn about. |
+| 23 | Best model: **Gradient Boosting (200 trees, learning rate 0.1, depth 3, log target)**, registered in MLflow as `house_price_model` | Best R² (0.7259) and RMSE ($174,231). Run 4 had a slightly better MAE ($101,948) but worse RMSE, meaning more large errors; run 3 is also simpler and faster (200 vs 500 trees). |
 
 ## Steps log
 
@@ -60,14 +61,38 @@
 - No balancing: balancing (oversampling, SMOTE, class weights) is for **classification** with uneven classes. This is **regression** (price is a number), so there are no classes to balance. A random split of 4544 rows already gives a representative test set, as the numbers above show.
 - No missing-value filling needed: there were no NaN values; the "hidden" missing values (price 0, 0 rooms) were removed because there were few of them and a missing target can't be filled.
 
+### Step 5: DVC pipeline + experiments
+- `dvc.yaml` with prepare → train → evaluate; `dvc repro` runs all stages the first time; a second `dvc repro` skips everything ("Data and pipelines are up to date").
+- Local remote `~/dvc_storage/cellula_week9`; `dvc push` sent 5 files. Tested in a scratch clone: a fresh clone + `dvc pull` restores the raw data, processed data and model.
+- 5 more runs with `dvc exp run -S config/params.yaml:...` (no file editing). In every one, DVC printed `Stage 'prepare' didn't change, skipping`.
+- Winner applied with `dvc exp apply owned-jaws`, committed, and pushed with `dvc push`.
+- `src/load_registered_model.py` loads `models:/house_price_model/latest` from the MLflow registry and predicts 5 test houses (by model name, no run ID).
+
 ## Problems and fixes
 
 - **The dataset was committed to Git by mistake.** The first commit was made before `dvc init`/`dvc add`, so `git add .` included `data.csv` and `housedata.zip` (nothing ignored them yet). Fix (before any push): `git rm --cached data/raw/data.csv` (untrack, keep the file), `git rm data/raw/housedata.zip`, then `dvc init --subdir` + `dvc add`, then `git commit --amend` to replace the commit so the CSV is not anywhere in Git history. `dvc add` refuses files that Git already tracks, so untracking had to come first. Lesson: run `dvc add` before the first `git add .`, and check `git status` before every commit.
 - VS Code's "Select Interpreter" list didn't show `.venv`, because VS Code only looks for venvs at the top of the opened folder (ours is 2 levels down). Fix: "Enter interpreter path..." and point it to `.venv/bin/python`.
 - **MLflow refused `./mlruns` as tracking storage.** MLflow 3.18 raises an error: the filesystem backend is in "maintenance mode." Fix: use `sqlite:///mlflow.db` (MLflow's new default). Alternative: set `MLFLOW_ALLOW_FILE_STORE=true`, but that backend is being phased out.
 - **`mlflow.sklearn.log_model` failed with "untrusted types: sklearn.tree._tree.Tree".** MLflow 3.18 saves sklearn models with *skops*, a safer format than pickle that refuses to load object types it can't verify. Tree models contain such a type. Fix: `skops_trusted_types=["sklearn.tree._tree.Tree"]`, which is safe because we created the model ourselves.
+- **`dvc exp run -S train.model=...` failed** ("Key 'train' is not in struct"). Without a file prefix, `-S` targets `params.yaml` in the project root, but ours is in `config/`. Fix: `-S config/params.yaml:train.model=...`. This is the one extra cost of keeping the PDF's `config/` layout.
 - **Linear Regression with log target scored R² = −8.4.** One test house is the largest in the dataset (13,540 sqft; the largest training house is 10,040 sqft), and the model predicted **$32.5M** instead of $2.28M. Reason: with a log target, a straight line in log(price) becomes **exponential** growth in dollars, so outside the training range predictions explode. Without that one house, R² = 0.72. Linear Regression on raw price: R² = 0.69. Tree models don't extrapolate, so they aren't affected. We kept the house (it's a real house, not an error) and report this as a finding.
 
 ## Results
 
-(filled in after training)
+Test set: 909 houses. All runs use seed 42 and the same data version (raw md5 `9cb2bcd4...`, train md5 `5fa433d8...`).
+
+| Run | Model | Settings | MAE | RMSE | R² |
+|---|---|---|---|---|---|
+| 1 | Random Forest | 100 trees, max depth 10, log target | $115,751 | $185,183 | 0.6904 |
+| 2 | Random Forest | 300 trees, no depth limit, log target | $108,226 | $178,548 | 0.7122 |
+| **3** | **Gradient Boosting** | **200 trees, lr 0.1, depth 3, log target** | $104,242 | **$174,231** | **0.7259** |
+| 4 | Gradient Boosting | 500 trees, lr 0.05, depth 4, log target | **$101,948** | $176,470 | 0.7188 |
+| 5 | Linear Regression | log target | $138,848 | $1,017,964 | −8.3555 |
+| 6 | Linear Regression | raw price | $122,416 | $186,431 | 0.6862 |
+
+Findings:
+- Gradient Boosting is best overall; tree models beat Linear Regression.
+- The log target helps tree models but breaks Linear Regression (one 13,540 sqft house predicted at $32.5M; see Problems).
+- Random Forest improved with more trees and no depth limit (0.690 → 0.712).
+- Reproducibility: re-running the same settings gave exactly the same metrics (Step 4: run 1 and run 4 both R² = 0.69039810088275255; scratch-copy runs matched the real project to the last digit).
+- Limitation: the best model was chosen by test-set score. A validation set or cross-validation would give a less optimistic estimate.
