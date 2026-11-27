@@ -1,11 +1,9 @@
-# One seed for every random step (train/test split, models)
 seed: 42
 
 prepare:
-  # Houses outside this price-per-sqft range are treated as data errors
   min_price_per_sqft: 50
   max_price_per_sqft: 2000
-  # city (44 values) or statezip (77 values); the other one is dropped
+  # city or statezip
   location_column: statezip
   drop_columns:
   - date
@@ -16,7 +14,6 @@ prepare:
 train:
   # linear_regression, random_forest or gradient_boosting
   model: gradient_boosting
-  # true = the model learns log(price); predictions are converted back to dollars
   log_target: true
   random_forest:
     n_estimators: 300

@@ -1,5 +1,3 @@
-"""Load the registered best model from the MLflow Model Registry and predict a few test houses."""
-
 import mlflow
 import pandas as pd
 import yaml

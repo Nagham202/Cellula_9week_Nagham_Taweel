@@ -1,10 +1,3 @@
-"""Run the whole pipeline (prepare -> train -> evaluate) with DVC and print the results.
-
-DVC is the real orchestrator: it skips stages whose inputs didn't change and keeps
-dvc.lock in sync with the outputs. This file is a one-command shortcut for it.
-Run from the project folder with the virtual environment active: python main.py
-"""
-
 import json
 import subprocess
 import sys

@@ -1,5 +1,3 @@
-"""Look at the raw house data and print the problems we need to fix in preprocessing."""
-
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -55,7 +53,6 @@ def main():
     numeric = priced.select_dtypes("number").drop(columns=["price_per_sqft"])
     print(numeric.corr()["price"].sort_values(ascending=False).round(2))
 
-    # Side-by-side histograms show why predicting log(price) may be easier
     fig, axes = plt.subplots(1, 2, figsize=(10, 4))
     axes[0].hist(priced["price"], bins=50)
     axes[0].set_title("price")

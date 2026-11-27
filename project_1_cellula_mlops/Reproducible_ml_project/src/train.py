@@ -1,5 +1,3 @@
-"""Train the model chosen in params.yaml and log it to a new MLflow run."""
-
 import hashlib
 import os
 import subprocess
@@ -36,7 +34,7 @@ def build_model(model_name, model_params, seed, log_target):
         raise ValueError(f"Unknown model: {model_name}")
 
     if log_target:
-        # Trains on log(price) but predict() returns dollars, so evaluate.py doesn't need to know
+        # learns log(price) but still predicts in dollars
         model = TransformedTargetRegressor(regressor=model, func=np.log, inverse_func=np.exp)
     return model
 
@@ -49,8 +47,7 @@ def make_run_name(model_name, model_params, log_target):
 
 def get_git_info():
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-    # Only src/ is checked: params are logged separately and data is logged by its md5,
-    # so "dirty" means the code itself had uncommitted changes
+    # only code changes matter here, params and data are logged separately
     changes = subprocess.run(["git", "status", "--porcelain", "src"], capture_output=True, text=True).stdout
     return commit, bool(changes.strip())
 
@@ -99,9 +96,8 @@ def main():
         mlflow.sklearn.log_model(
             model,
             name="model",
-            # The example tells MLflow the input columns; floats avoid a warning about integer columns
             input_example=X_train.head(3).astype(float),
-            # We built these tree objects ourselves, so it's safe to load them back
+            # MLflow needs this to save tree models
             skops_trusted_types=["sklearn.tree._tree.Tree"],
         )
 

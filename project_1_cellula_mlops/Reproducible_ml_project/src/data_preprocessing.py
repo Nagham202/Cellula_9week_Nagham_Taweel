@@ -1,5 +1,3 @@
-"""Clean the raw house data and split it into train and test sets."""
-
 import os
 
 import pandas as pd
@@ -25,8 +23,7 @@ def remove_bad_rows(df, min_price_per_sqft, max_price_per_sqft):
 
 def add_features(df):
     df = df.copy()
-    # yr_renovated is 0 for "never" and some years are before yr_built (typos),
-    # so we only keep whether a real renovation happened
+    # 0 means never renovated, and some years are typos (earlier than yr_built)
     df["was_renovated"] = (df["yr_renovated"] > df["yr_built"]).astype(int)
     return df.drop(columns=["yr_renovated"])
 

@@ -1,10 +1,3 @@
-"""Re-run the experiment from params.yaml and check that the results match the saved ones exactly.
-
-Run from the project folder with: pytest
-Works on any data version, e.g.: git checkout data-v1 && dvc checkout && pytest
-Nothing is written to the project: new files go to a temporary folder, and nothing is logged to MLflow.
-"""
-
 import hashlib
 import json
 
@@ -38,7 +31,7 @@ def test_preprocessing_reproduces_the_same_data(tmp_path):
     params = data_preprocessing.load_params()
     settings = params["prepare"]
 
-    # Same steps, in the same order, as data_preprocessing.main()
+    # same steps as data_preprocessing.main()
     df = pd.read_csv(data_preprocessing.RAW_PATH)
     df = data_preprocessing.remove_bad_rows(df, settings["min_price_per_sqft"], settings["max_price_per_sqft"])
     df = data_preprocessing.add_features(df)
@@ -69,5 +62,4 @@ def test_training_reproduces_the_same_metrics():
         saved_metrics = json.load(f)
 
     for name, saved_value in saved_metrics.items():
-        # rel=1e-9 allows only tiny rounding differences in the last digits
         assert metrics[name] == pytest.approx(saved_value, rel=1e-9), name

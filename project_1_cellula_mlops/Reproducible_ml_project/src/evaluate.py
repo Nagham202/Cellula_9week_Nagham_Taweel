@@ -1,5 +1,3 @@
-"""Evaluate the trained model on the test set and log the results to the same MLflow run."""
-
 import json
 import os
 
@@ -37,7 +35,6 @@ def compute_metrics(y_true, y_pred):
 def save_plot(y_true, y_pred):
     fig, ax = plt.subplots(figsize=(6, 6))
     ax.scatter(y_true, y_pred, alpha=0.4, s=10)
-    # Points on this line are perfect predictions
     lowest, highest = y_true.min(), y_true.max()
     ax.plot([lowest, highest], [lowest, highest], color="red", linestyle="--")
     ax.set_xlabel("Actual price ($)")
