@@ -27,6 +27,7 @@
 | 21 | Local DVC remote in a folder **outside** the repo (`~/dvc_storage/cellula_week9`) | Acts like separate storage (as a cloud bucket would) without needing an account. Outside the repo, so Git never sees it. The mentor gets the data from Kaggle and recreates everything with `dvc repro`. |
 | 22 | `git_dirty` tag only checks `src/` | During `dvc exp run`, `params.yaml` and `dvc.lock` are always modified, so checking everything would mark every run dirty. Params are already logged as MLflow params and data by md5, so uncommitted *code* is the case to warn about. |
 | 23 | Best model: **Gradient Boosting (200 trees, learning rate 0.1, depth 3, log target)**, registered in MLflow as `house_price_model` | Best R² (0.7259) and RMSE ($174,231). Run 4 had a slightly better MAE ($101,948) but worse RMSE, meaning more large errors; run 3 is also simpler and faster (200 vs 500 trees). |
+| 24 | Final data version: **version 2** (`location_column: statezip`); its model is registered as `house_price_model` **version 2** | Better on every metric for the chosen model (R² 0.7259 → 0.7531, MAE $104,242 → $98,852). Zip codes separate cheap and expensive neighborhoods inside the same city. Version 1 stays available through the `data-v1` tag and registry version 1. |
 
 ## Steps log
 
@@ -68,6 +69,14 @@
 - Winner applied with `dvc exp apply owned-jaws`, committed, and pushed with `dvc push`.
 - `src/load_registered_model.py` loads `models:/house_price_model/latest` from the MLflow registry and predicts 5 test houses (by model name, no run ID).
 
+### Step 6: Data versions
+- Tagged the version 1 commit as `data-v1`, changed `location_column` to `statezip`, ran `dvc repro` (all 3 stages ran because a `prepare` param changed; 90 columns instead of 57), committed and tagged `data-v2`, `dvc push`.
+- `dvc params diff` showed exactly one change: `prepare.location_column city → statezip`. `dvc metrics diff` showed the metric changes (below).
+- **Going back to version 1:** `git checkout data-v1` + `dvc checkout` restored `params.yaml` (city), `train.csv` (md5 `5fa433d8...`, 57 columns, identical to version 1), `metrics.json` (R² 0.72594), and `run_id.txt` = `7560d0eb...` (the MLflow run of registry version 1). `dvc status`: "Data and pipelines are up to date": nothing was re-computed, DVC took the files from its cache.
+- **Back to the present:** `git checkout main` + `dvc checkout` restored version 2 (md5 `1069908a...`, R² 0.7531).
+- Registered the version 2 model as `house_price_model` version 2 (run `e2cfb6b1...`, `git_dirty = False`), with a description on both registry versions. `load_registered_model.py` (which loads `latest`) now uses version 2.
+- Note: the version 2 MLflow run's `git_commit` tag is `83feff3` (the `data-v1` commit), because the run happened before the `params.yaml` change was committed. The run is still fully traceable: its params show `statezip` and its `train_data_md5` is version 2's (`1069908a...`). Committing the param change first, then running, would make the tag point at the `data-v2` commit.
+
 ## Problems and fixes
 
 - **The dataset was committed to Git by mistake.** The first commit was made before `dvc init`/`dvc add`, so `git add .` included `data.csv` and `housedata.zip` (nothing ignored them yet). Fix (before any push): `git rm --cached data/raw/data.csv` (untrack, keep the file), `git rm data/raw/housedata.zip`, then `dvc init --subdir` + `dvc add`, then `git commit --amend` to replace the commit so the CSV is not anywhere in Git history. `dvc add` refuses files that Git already tracks, so untracking had to come first. Lesson: run `dvc add` before the first `git add .`, and check `git status` before every commit.
@@ -96,4 +105,14 @@ Findings:
 - The log target helps tree models but breaks Linear Regression (one 13,540 sqft house predicted at $32.5M; see Problems).
 - Random Forest improved with more trees and no depth limit (0.690 → 0.712).
 - Reproducibility: re-running the same settings gave exactly the same metrics (Step 4: run 1 and run 4 both R² = 0.69039810088275255; scratch-copy runs matched the real project to the last digit).
+- **Data version 2 (statezip) vs version 1 (city), Gradient Boosting 200/0.1/3:**
+
+  | | Version 1 (`city`) | Version 2 (`statezip`) | Change |
+  |---|---|---|---|
+  | Columns | 57 | 90 | +33 |
+  | MAE | $104,242 | $98,852 | −$5,390 |
+  | RMSE | $174,231 | $165,370 | −$8,861 |
+  | R² | 0.7259 | 0.7531 | +0.027 |
+
+- In a side test, Random Forest (100 trees, depth 10) got *worse* with statezip (R² 0.690 → 0.656): the best preprocessing depends on the model. The 6 model settings were compared on version 1 only; re-running all of them on version 2 could change the ranking.
 - Limitation: the best model was chosen by test-set score. A validation set or cross-validation would give a less optimistic estimate.
