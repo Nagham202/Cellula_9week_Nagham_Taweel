@@ -1,0 +1,29 @@
+--- processes.txt
+224
+225
+226
+--- Running processes
+root         224     216  0 03:23 ?        00:00:00 bash process1.sh
+root         225     216  0 03:23 ?        00:00:00 bash process2.sh
+root         226     216  0 03:23 ?        00:00:00 bash process3.sh
+--- Resource usage
+    PID %CPU %MEM     ELAPSED CMD
+    224  0.0  0.0       00:11 bash process1.sh
+    225  0.0  0.0       00:11 bash process2.sh
+    226  0.0  0.0       00:11 bash process3.sh
+--- What they printed so far
+process1.sh - 03:23:27
+process1.sh - 03:23:32
+process1.sh - 03:23:37
+process2.sh - 03:23:27
+process2.sh - 03:23:32
+process2.sh - 03:23:37
+process3.sh - 03:23:27
+process3.sh - 03:23:32
+process3.sh - 03:23:37
+--- After killing process2.sh (225)
+    PID CMD
+    224 bash process1.sh
+    226 bash process3.sh
+--- After killing all of them
+all three processes have stopped

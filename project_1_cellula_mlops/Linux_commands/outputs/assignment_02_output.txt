@@ -1,0 +1,38 @@
+--- Files after the changes
+.
+|-- Engineering
+|   |-- Development
+|   |-- Testing
+|   `-- employee3.txt
+|-- HR
+|   |-- Payroll
+|   |-- Recruitment
+|   `-- employee1.txt
+|-- Marketing
+|   |-- Campaigns
+|   |-- SocialMedia
+|   `-- employee4.txt
+|-- company_info.txt
+|-- employee1.txt
+|-- employee2.txt
+`-- manager.txt
+
+10 directories, 7 files
+--- File contents
+==> employee1.txt <==
+Name: Sara Ahmad, Department: HR
+
+==> employee2.txt <==
+Name: Omar Khalil, Department: HR
+
+==> HR/employee1.txt <==
+Name: Sara Ahmad, Department: HR
+
+==> Engineering/employee3.txt <==
+Name: Lina Haddad, Department: Engineering
+
+==> Marketing/employee4.txt <==
+Name: Yousef Nasser, Department: Marketing
+
+==> manager.txt <==
+Name: Rania Saleh, Department: Management

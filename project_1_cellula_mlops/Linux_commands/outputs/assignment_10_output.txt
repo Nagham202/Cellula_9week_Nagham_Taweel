@@ -1,0 +1,43 @@
+===== Run 1: a text file (644)
+'/tmp/checker_demo/notes.txt' is a regular file.
+File name:   notes.txt
+Extension:   txt
+Size:        29 bytes
+Permissions: -rw-r--r--
+Lines:       3
+It is readable.
+It is writable.
+It is not executable.
+
+===== Run 2: a script (755)
+'/tmp/checker_demo/run.sh' is a regular file.
+File name:   run.sh
+Extension:   sh
+Size:        20 bytes
+Permissions: -rwxr-xr-x
+Lines:       2
+It is readable.
+It is writable.
+It is executable.
+
+===== Run 3: a directory with hidden entries (.env and .config)
+'/tmp/checker_demo/project' is a directory.
+Files:          2
+Subdirectories: 2
+It is readable.
+It is writable.
+It is executable.
+
+===== Run 4: root's private file (600), checked by the normal user 'tester'
+'/tmp/checker_demo/private.txt' is a regular file.
+File name:   private.txt
+Extension:   txt
+Size:        7 bytes
+Permissions: -rw-------
+Lines:       (can't count, no read permission)
+It is not readable.
+It is not writable.
+It is not executable.
+
+===== Run 5: a path that does not exist
+Error: '/tmp/checker_demo/missing.txt' does not exist.

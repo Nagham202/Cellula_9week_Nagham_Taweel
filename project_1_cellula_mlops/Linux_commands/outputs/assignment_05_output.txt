@@ -1,0 +1,23 @@
+--- Permissions after numeric chmod
+total 12
+-rw------- 1 root root 32 Nov 27 03:23 private.txt
+-rw-r--r-- 1 root root 35 Nov 27 03:23 public.txt
+-rwxr-xr-x 1 root root 40 Nov 27 03:23 script.sh
+--- private.txt after symbolic chmod
+-rw------- 1 root root 32 Nov 27 03:23 private.txt
+--- Inode numbers
+total 16
+75 -rw------- 1 root root 32 Nov 27 03:23 private.txt
+74 -rw-r--r-- 2 root root 35 Nov 27 03:23 public.txt
+74 -rw-r--r-- 2 root root 35 Nov 27 03:23 public_backup
+76 -rwxr-xr-x 1 root root 40 Nov 27 03:23 script.sh
+77 lrwxr-xr-x 1 root root  9 Nov 27 03:23 script_link -> script.sh
+--- Where script_link points
+script.sh
+--- Running the script through the symbolic link
+Hello from script.sh
+--- public_backup has the same content as public.txt
+This file can be read by everyone.
+--- Link count of public.txt (2 = two names for the same file)
+public.txt: inode 74, links 2
+public_backup: inode 74, links 2

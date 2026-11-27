@@ -1,0 +1,81 @@
+--- january.txt (full)
+January - Day 1: 12 orders, 3 returns
+January - Day 2: 24 orders, 6 returns
+January - Day 3: 36 orders, 9 returns
+January - Day 4: 48 orders, 12 returns
+January - Day 5: 60 orders, 15 returns
+January - Day 6: 72 orders, 18 returns
+January - Day 7: 84 orders, 21 returns
+January - Day 8: 96 orders, 24 returns
+January - Day 9: 108 orders, 27 returns
+January - Day 10: 120 orders, 30 returns
+January - Day 11: 132 orders, 33 returns
+January - Day 12: 144 orders, 36 returns
+January - Day 13: 156 orders, 39 returns
+January - Day 14: 168 orders, 42 returns
+January - Day 15: 180 orders, 45 returns
+--- february.txt (first 5 lines)
+February - Day 1: 10 orders, 2 returns
+February - Day 2: 20 orders, 4 returns
+February - Day 3: 30 orders, 6 returns
+February - Day 4: 40 orders, 8 returns
+February - Day 5: 50 orders, 10 returns
+--- march.txt (last 7 lines)
+March - Day 9: 135 orders, 36 returns
+March - Day 10: 150 orders, 40 returns
+March - Day 11: 165 orders, 44 returns
+March - Day 12: 180 orders, 48 returns
+March - Day 13: 195 orders, 52 returns
+March - Day 14: 210 orders, 56 returns
+March - Day 15: 225 orders, 60 returns
+--- Lines, words, characters
+  15  120  595 january.txt
+  15  120  608 february.txt
+  15  120  568 march.txt
+  45  360 1771 total
+--- quarterly_report.txt
+January - Day 1: 12 orders, 3 returns
+January - Day 2: 24 orders, 6 returns
+January - Day 3: 36 orders, 9 returns
+January - Day 4: 48 orders, 12 returns
+January - Day 5: 60 orders, 15 returns
+January - Day 6: 72 orders, 18 returns
+January - Day 7: 84 orders, 21 returns
+January - Day 8: 96 orders, 24 returns
+January - Day 9: 108 orders, 27 returns
+January - Day 10: 120 orders, 30 returns
+January - Day 11: 132 orders, 33 returns
+January - Day 12: 144 orders, 36 returns
+January - Day 13: 156 orders, 39 returns
+January - Day 14: 168 orders, 42 returns
+January - Day 15: 180 orders, 45 returns
+February - Day 1: 10 orders, 2 returns
+February - Day 2: 20 orders, 4 returns
+February - Day 3: 30 orders, 6 returns
+February - Day 4: 40 orders, 8 returns
+February - Day 5: 50 orders, 10 returns
+February - Day 6: 60 orders, 12 returns
+February - Day 7: 70 orders, 14 returns
+February - Day 8: 80 orders, 16 returns
+February - Day 9: 90 orders, 18 returns
+February - Day 10: 100 orders, 20 returns
+February - Day 11: 110 orders, 22 returns
+February - Day 12: 120 orders, 24 returns
+February - Day 13: 130 orders, 26 returns
+February - Day 14: 140 orders, 28 returns
+February - Day 15: 150 orders, 30 returns
+March - Day 1: 15 orders, 4 returns
+March - Day 2: 30 orders, 8 returns
+March - Day 3: 45 orders, 12 returns
+March - Day 4: 60 orders, 16 returns
+March - Day 5: 75 orders, 20 returns
+March - Day 6: 90 orders, 24 returns
+March - Day 7: 105 orders, 28 returns
+March - Day 8: 120 orders, 32 returns
+March - Day 9: 135 orders, 36 returns
+March - Day 10: 150 orders, 40 returns
+March - Day 11: 165 orders, 44 returns
+March - Day 12: 180 orders, 48 returns
+March - Day 13: 195 orders, 52 returns
+March - Day 14: 210 orders, 56 returns
+March - Day 15: 225 orders, 60 returns

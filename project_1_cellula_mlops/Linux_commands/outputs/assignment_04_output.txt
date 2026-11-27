@@ -1,0 +1,46 @@
+--- Files ending with .txt
+./todo.txt
+./notes.txt
+./readme.txt
+./Backup/changelog.txt
+--- Every server.conf
+./Config/server.conf
+./server.conf
+./Backup/server.conf
+--- Files larger than 1KB
+./access.log
+--- errors.txt
+./system.log:3:ERROR disk write failed
+./Backup/error.log:1:ERROR permission denied for user guest
+./app.log:2:ERROR could not connect to database
+./app.log:4:ERROR timeout after 30s
+--- Final structure
+.
+|-- Backup
+|   |-- changelog.txt
+|   |-- error.log
+|   `-- server.conf
+|-- Config
+|   |-- app.conf
+|   |-- database.conf
+|   |-- network.conf
+|   `-- server.conf
+|-- Scripts
+|   |-- backup.sh
+|   |-- deploy.sh
+|   |-- start.sh
+|   `-- stop.sh
+|-- access.log
+|-- app.log
+|-- errors.txt
+|-- notes.txt
+|-- orders.csv
+|-- products.csv
+|-- readme.txt
+|-- sales.csv
+|-- server.conf
+|-- system.log
+|-- todo.txt
+`-- users.csv
+
+4 directories, 23 files

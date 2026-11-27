@@ -1,0 +1,65 @@
+--- Downloads before
+README
+backup.zip
+cleanup.sh
+clip.mp4
+data.xlsx
+install.sh
+invoice.pdf
+logo.png
+movie.mp4
+notes.txt
+photo1.jpg
+photo2.jpg
+photos.zip
+podcast.mp3
+report.pdf
+screenshot.png
+slides.pptx
+song1.mp3
+song2.mp3
+todo.txt
+unknown.xyz
+--- Running organizer.sh
+Organization report - 2026-11-27 03:24:15
+Folder: /work/Linux_commands/workspace/Downloads
+Documents: 4 files
+Images: 4 files
+Audio: 3 files
+Videos: 2 files
+Archives: 2 files
+Scripts: 2 files
+Others: 4 files
+--- Downloads after
+Downloads
+|-- Archives
+|   |-- backup.zip
+|   `-- photos.zip
+|-- Audio
+|   |-- podcast.mp3
+|   |-- song1.mp3
+|   `-- song2.mp3
+|-- Documents
+|   |-- invoice.pdf
+|   |-- notes.txt
+|   |-- report.pdf
+|   `-- todo.txt
+|-- Images
+|   |-- logo.png
+|   |-- photo1.jpg
+|   |-- photo2.jpg
+|   `-- screenshot.png
+|-- Others
+|   |-- README
+|   |-- data.xlsx
+|   |-- slides.pptx
+|   `-- unknown.xyz
+|-- Scripts
+|   |-- cleanup.sh
+|   `-- install.sh
+|-- Videos
+|   |-- clip.mp4
+|   `-- movie.mp4
+`-- organization_report.txt
+
+8 directories, 22 files

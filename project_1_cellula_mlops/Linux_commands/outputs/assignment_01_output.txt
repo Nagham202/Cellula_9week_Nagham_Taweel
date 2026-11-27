@@ -1,0 +1,24 @@
+--- Directory structure
+.
+|-- Engineering
+|   |-- Development
+|   `-- Testing
+|-- HR
+|   |-- Payroll
+|   `-- Recruitment
+|-- Marketing
+|   |-- Campaigns
+|   `-- SocialMedia
+`-- company_info.txt
+
+10 directories, 1 file
+--- Current directory
+/work/Linux_commands/workspace/Company
+--- All files, including hidden ones
+total 0
+drwxr-xr-x 6 root root 192 Nov 27 03:16 .
+drwxr-xr-x 3 root root  96 Nov 27 03:16 ..
+drwxr-xr-x 4 root root 128 Nov 27 03:16 Engineering
+drwxr-xr-x 4 root root 128 Nov 27 03:16 HR
+drwxr-xr-x 4 root root 128 Nov 27 03:16 Marketing
+-rw-r--r-- 1 root root   0 Nov 27 03:16 company_info.txt

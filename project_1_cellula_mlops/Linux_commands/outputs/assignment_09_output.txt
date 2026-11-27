@@ -1,0 +1,24 @@
+===== Run 1: valid input (my_app, 6 directories)
+my_app
+|-- config
+|   `-- settings.conf
+|-- docs
+|   `-- README.md
+|-- extra_1
+|-- extra_2
+|-- src
+|   `-- main.py
+`-- tests
+    `-- test_main.py
+
+7 directories, 4 files
+Success: project 'my_app' was created with 6 directories.
+
+===== Run 2: empty project name
+Error: the project name can't be empty.
+
+===== Run 3: project that already exists
+Error: 'my_app' already exists.
+
+===== Run 4: number of directories too small
+Error: the number of directories must be a whole number, 4 or more.

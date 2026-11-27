@@ -1,0 +1,16 @@
+--- summary.txt
+50 even.txt
+50 odd.txt
+--- errors.log
+Linux_commands/assignment_06.sh: line 31: not_a_real_command: command not found
+--- Ten largest numbers
+100
+99
+98
+97
+96
+95
+94
+93
+92
+91

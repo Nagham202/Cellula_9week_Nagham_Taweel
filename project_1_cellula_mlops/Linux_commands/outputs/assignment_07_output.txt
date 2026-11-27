@@ -1,0 +1,71 @@
+--- names.txt
+Sara Ahmad
+Omar Khalil
+Lina Haddad
+Yousef Nasser
+Rania Saleh
+Ahmad Darwish
+Maya Qasem
+Khaled Mansour
+Dana Jaber
+Fadi Odeh
+Noor Hamdan
+Tareq Saad
+Hala Yaseen
+Basel Awad
+Reem Shaheen
+Samer Najjar
+Aya Barakat
+Mohammad Issa
+Layla Hijazi
+Ziad Kanaan
+Huda Zayed
+--- Employees sorted by name
+6,Ahmad Darwish,Engineering,11000
+17,Aya Barakat,Marketing,8700
+14,Basel Awad,Sales,10200
+9,Dana Jaber,Marketing,10500
+10,Fadi Odeh,Sales,8800
+13,Hala Yaseen,Finance,9900
+21,Huda Zayed,Engineering,10000
+8,Khaled Mansour,Sales,9500
+19,Layla Hijazi,Finance,11800
+3,Lina Haddad,Engineering,12500
+7,Maya Qasem,HR,7800
+18,Mohammad Issa,Management,17500
+11,Noor Hamdan,Engineering,15500
+2,Omar Khalil,Engineering,14000
+5,Rania Saleh,Management,18000
+15,Reem Shaheen,HR,9100
+16,Samer Najjar,Engineering,13200
+1,Sara Ahmad,HR,8500
+12,Tareq Saad,Finance,12000
+4,Yousef Nasser,Marketing,9000
+20,Ziad Kanaan,Sales,7600
+--- Unique departments
+Engineering
+Finance
+HR
+Management
+Marketing
+Sales
+--- Employees per department
+      6 Engineering
+      3 Finance
+      3 HR
+      2 Management
+      3 Marketing
+      4 Sales
+--- high_salary.csv
+ID,Name,Department,Salary
+2,Omar Khalil,Engineering,14000
+3,Lina Haddad,Engineering,12500
+5,Rania Saleh,Management,18000
+6,Ahmad Darwish,Engineering,11000
+9,Dana Jaber,Marketing,10500
+11,Noor Hamdan,Engineering,15500
+12,Tareq Saad,Finance,12000
+14,Basel Awad,Sales,10200
+16,Samer Najjar,Engineering,13200
+18,Mohammad Issa,Management,17500
+19,Layla Hijazi,Finance,11800
