@@ -10,6 +10,11 @@
 | 4 | Virtual environment `.venv/` inside `Reproducible_ml_project/` | Only this project needs Python packages. |
 | 5 | Linux assignments submitted as clean `.sh` scripts (one per assignment) in `Linux_commands/` | The mentor said shell scripts with the commands used are fine. Clean scripts are easier to read than a raw history dump. |
 | 6 | `requirements.txt` pins only the 8 packages we import or run directly, with exact `==` versions | Short and readable. A full `pip freeze` would be 156 lines because MLflow and DVC pull in many sub-packages. Exact pins on the main libraries (especially scikit-learn) are what matter for getting the same results. |
+| 7 | `params.yaml` in `config/` (as in the PDF), not the project root | Matches the PDF structure. DVC finds it when `dvc.yaml` names the file (`params: - config/params.yaml: ...`). |
+| 8 | Remove rows with price 0, 0 bedrooms/bathrooms, or price per sqft outside 50–2000 | Removes only clear errors (e.g. $26.6M for 1180 sqft, $84k for 2630 sqft in Yarrow Point). Real expensive houses stay. Removing the top 1% of prices would drop real houses. |
+| 9 | Replace `yr_renovated` with `was_renovated` (1 if renovated after built) | Fixes the "0 = never" problem and the 195 typo years in one step. No "house age" column: every sale is in 2014, so age is just `yr_built` flipped. |
+| 10 | One-hot encode `city` (44 columns) for version 1; drop `statezip`, `date`, `street`, `country` | Simpler and easy to explain. Switching to `statezip` is planned as data version 2. |
+| 11 | Train/test split (80/20, seed 42) done in preprocessing | Every training run and evaluation uses exactly the same test houses, so the runs are comparable. |
 
 ## Steps log
 
@@ -35,6 +40,11 @@
 - Script `src/explore.py`; full findings in `reports/data_exploration.md`; plot `reports/price_distribution.png`.
 - Key findings: no missing values or duplicates; 49 houses with price 0; 2 extreme price outliers ($26.6M for 1180 sqft, $12.9M for 2190 sqft); 2 houses with 0 bedrooms and 0 bathrooms; 195 houses "renovated before built"; `country` has 1 value, `street` is almost unique, `date` covers only 70 days; `sqft_living = sqft_above + sqft_basement` always; price skew 25.0 vs log(price) skew 0.33.
 - Decision: exploration as a script + a written report (not a notebook), so there's nothing new to install and the findings are a document the mentor can read.
+
+### Step 3: params.yaml + data_preprocessing.py
+- `config/params.yaml` holds the seed and the `prepare` settings; `src/data_preprocessing.py` reads them.
+- Result (version 1): removed 56 bad rows (49 price 0 + 2 zero rooms + 5 price-per-sqft outliers), 4544 left; 3635 train / 909 test rows; 57 columns = `price` + 12 house features (including `was_renovated`) + 44 `city_...` columns.
+- Running it twice gives identical files (same md5), so the preprocessing is deterministic.
 
 ## Problems and fixes
 

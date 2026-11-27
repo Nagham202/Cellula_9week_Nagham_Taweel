@@ -1,0 +1,11 @@
+# One seed for every random step (train/test split, models)
+seed: 42
+
+prepare:
+  # Houses outside this price-per-sqft range are treated as data errors
+  min_price_per_sqft: 50
+  max_price_per_sqft: 2000
+  # city (44 values) or statezip (77 values); the other one is dropped
+  location_column: city
+  drop_columns: [date, street, country]
+  test_size: 0.2
