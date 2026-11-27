@@ -6,3 +6,7 @@
 
 # Python's compiled .pyc files
 __pycache__/
+
+# MLflow runs (database + saved models and plots); recreated by running the pipeline
+mlflow.db
+mlruns/

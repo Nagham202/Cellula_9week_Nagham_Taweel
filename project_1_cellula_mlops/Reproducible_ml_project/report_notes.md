@@ -15,6 +15,13 @@
 | 9 | Replace `yr_renovated` with `was_renovated` (1 if renovated after built) | Fixes the "0 = never" problem and the 195 typo years in one step. No "house age" column: every sale is in 2014, so age is just `yr_built` flipped. |
 | 10 | One-hot encode `city` (44 columns) for version 1; drop `statezip`, `date`, `street`, `country` | Simpler and easy to explain. Switching to `statezip` is planned as data version 2. |
 | 11 | Train/test split (80/20, seed 42) done in preprocessing | Every training run and evaluation uses exactly the same test houses, so the runs are comparable. |
+| 12 | MLflow backend: SQLite (`mlflow.db`) + `mlruns/` for files, instead of the folder-only `mlruns/` in the PDF | MLflow 3.18 refuses the folder-only store by default ("maintenance mode"). SQLite is the new default, needs no server, and supports the model registry. `mlruns/` still holds the saved models and plots. |
+| 13 | `mlflow.db` and `mlruns/` are ignored by Git; MLflow UI screenshots go in `reports/` | They're generated output and grow with every run (each Random Forest model is several MB). Reproducibility means the runs can be recreated. |
+| 14 | `log_target: true` setting, using sklearn's `TransformedTargetRegressor` | The model learns log(price) (skew 0.33 instead of 25), but `predict()` returns dollars, so the metrics are in dollars and `evaluate.py` doesn't need to know. A run with `false` shows whether the log helps. |
+| 15 | Models: Linear Regression, Random Forest, Gradient Boosting (2 settings each = 6 runs), all with seed 42 | A simple baseline, plus two tree models that usually do well on tables. |
+| 16 | No feature scaling | Trees split one column at a time, so scale doesn't matter. Plain Linear Regression gives the same predictions with or without scaling. |
+| 17 | `train.py` starts the MLflow run and saves its ID to `models/run_id.txt`; `evaluate.py` reopens the same run to add metrics and the plot | Keeps the PDF's train/evaluate split (two DVC stages) while each experiment stays one MLflow run. |
+| 18 | Each run logs tags `git_commit`, `git_dirty`, `raw_data_md5` and `train_data_md5` | Any result can be traced back to the exact code and data version. `git_dirty = True` warns that the code had uncommitted changes. |
 
 ## Steps log
 
@@ -45,13 +52,17 @@
 - `config/params.yaml` holds the seed and the `prepare` settings; `src/data_preprocessing.py` reads them.
 - Result (version 1): removed 56 bad rows (49 price 0 + 2 zero rooms + 5 price-per-sqft outliers), 4544 left; 3635 train / 909 test rows; 57 columns = `price` + 12 house features (including `was_renovated`) + 44 `city_...` columns.
 - Running it twice gives identical files (same md5), so the preprocessing is deterministic.
+- Train and test look alike: mean price $549,285 vs $550,287, median $464,500 vs $469,000, Seattle 34.6% vs 32.9%. No missing values and no duplicates in either.
+- No balancing: balancing (oversampling, SMOTE, class weights) is for **classification** with uneven classes. This is **regression** (price is a number), so there are no classes to balance. A random split of 4544 rows already gives a representative test set, as the numbers above show.
+- No missing-value filling needed: there were no NaN values; the "hidden" missing values (price 0, 0 rooms) were removed because there were few of them and a missing target can't be filled.
 
 ## Problems and fixes
 
 - **The dataset was committed to Git by mistake.** The first commit was made before `dvc init`/`dvc add`, so `git add .` included `data.csv` and `housedata.zip` (nothing ignored them yet). Fix (before any push): `git rm --cached data/raw/data.csv` (untrack, keep the file), `git rm data/raw/housedata.zip`, then `dvc init --subdir` + `dvc add`, then `git commit --amend` to replace the commit so the CSV is not anywhere in Git history. `dvc add` refuses files that Git already tracks, so untracking had to come first. Lesson: run `dvc add` before the first `git add .`, and check `git status` before every commit.
 - VS Code's "Select Interpreter" list didn't show `.venv`, because VS Code only looks for venvs at the top of the opened folder (ours is 2 levels down). Fix: "Enter interpreter path..." and point it to `.venv/bin/python`.
-
-(none yet)
+- **MLflow refused `./mlruns` as tracking storage.** MLflow 3.18 raises an error: the filesystem backend is in "maintenance mode." Fix: use `sqlite:///mlflow.db` (MLflow's new default). Alternative: set `MLFLOW_ALLOW_FILE_STORE=true`, but that backend is being phased out.
+- **`mlflow.sklearn.log_model` failed with "untrusted types: sklearn.tree._tree.Tree".** MLflow 3.18 saves sklearn models with *skops*, a safer format than pickle that refuses to load object types it can't verify. Tree models contain such a type. Fix: `skops_trusted_types=["sklearn.tree._tree.Tree"]`, which is safe because we created the model ourselves.
+- **Linear Regression with log target scored R² = −8.4.** One test house is the largest in the dataset (13,540 sqft; the largest training house is 10,040 sqft), and the model predicted **$32.5M** instead of $2.28M. Reason: with a log target, a straight line in log(price) becomes **exponential** growth in dollars, so outside the training range predictions explode. Without that one house, R² = 0.72. Linear Regression on raw price: R² = 0.69. Tree models don't extrapolate, so they aren't affected. We kept the house (it's a real house, not an error) and report this as a finding.
 
 ## Results
 
