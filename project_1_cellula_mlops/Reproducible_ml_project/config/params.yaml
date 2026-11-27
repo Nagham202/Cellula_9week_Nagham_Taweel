@@ -6,7 +6,7 @@ prepare:
   min_price_per_sqft: 50
   max_price_per_sqft: 2000
   # city (44 values) or statezip (77 values); the other one is dropped
-  location_column: city
+  location_column: statezip
   drop_columns:
   - date
   - street

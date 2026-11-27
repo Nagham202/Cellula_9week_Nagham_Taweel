@@ -16,7 +16,7 @@ stages:
         prepare:
           min_price_per_sqft: 50
           max_price_per_sqft: 2000
-          location_column: city
+          location_column: statezip
           drop_columns:
           - date
           - street
@@ -26,19 +26,19 @@ stages:
     outs:
     - path: data/processed/test.csv
       hash: md5
-      md5: ae3814df312bfe5fb5254ea7cae0dc91
-      size: 128537
+      md5: 25c9e6b9d9607b9adb7b6e0b7cb998cf
+      size: 189248
     - path: data/processed/train.csv
       hash: md5
-      md5: 5fa433d841b641e0a190c7d676219ad8
-      size: 511701
+      md5: 1069908a367405ec2aa803f5d18d34f4
+      size: 752328
   train:
     cmd: python src/train.py
     deps:
     - path: data/processed/train.csv
       hash: md5
-      md5: 5fa433d841b641e0a190c7d676219ad8
-      size: 511701
+      md5: 1069908a367405ec2aa803f5d18d34f4
+      size: 752328
     - path: src/train.py
       hash: md5
       md5: 176660c7d6fcb44d2566c9f5ecd6f0a8
@@ -59,26 +59,26 @@ stages:
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: 5526c773394d5f8dde284936ce8a85d0
-      size: 266695
+      md5: 1a08bae44be463d1b65c6f6c4333cbdc
+      size: 274598
     - path: models/run_id.txt
       hash: md5
-      md5: 3108f11a76cc22c1ef9b7835ce87ebb0
+      md5: 45a223efe33fe05a685e3095cd834012
       size: 32
   evaluate:
     cmd: python src/evaluate.py
     deps:
     - path: data/processed/test.csv
       hash: md5
-      md5: ae3814df312bfe5fb5254ea7cae0dc91
-      size: 128537
+      md5: 25c9e6b9d9607b9adb7b6e0b7cb998cf
+      size: 189248
     - path: models/model.pkl
       hash: md5
-      md5: 5526c773394d5f8dde284936ce8a85d0
-      size: 266695
+      md5: 1a08bae44be463d1b65c6f6c4333cbdc
+      size: 274598
     - path: models/run_id.txt
       hash: md5
-      md5: 3108f11a76cc22c1ef9b7835ce87ebb0
+      md5: 45a223efe33fe05a685e3095cd834012
       size: 32
     - path: src/evaluate.py
       hash: md5
@@ -87,9 +87,9 @@ stages:
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: 15df55d023de846c1da6eda0df019fda
-      size: 118
+      md5: 5e99f5e184aa231461ed74ccb9769f14
+      size: 117
     - path: reports/predicted_vs_actual.png
       hash: md5
-      md5: 5f8a5649fc484d0071e4ad747915aa05
-      size: 42562
+      md5: 4ebcda5f566a5ba3e7e169549c044875
+      size: 41220
