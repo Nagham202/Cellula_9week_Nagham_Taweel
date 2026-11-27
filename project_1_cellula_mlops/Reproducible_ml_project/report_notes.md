@@ -31,6 +31,11 @@
 - `dvc init --subdir` (needed because the Git repo starts two folders higher), then `dvc add data/raw/data.csv`.
 - The ticket `data/raw/data.csv.dvc` stores md5 `9cb2bcd4e66b982c4e6664e6eea1ab41`, size 526795. DVC wrote `/data.csv` into `data/raw/.gitignore`.
 
+### Step 2: Data exploration
+- Script `src/explore.py`; full findings in `reports/data_exploration.md`; plot `reports/price_distribution.png`.
+- Key findings: no missing values or duplicates; 49 houses with price 0; 2 extreme price outliers ($26.6M for 1180 sqft, $12.9M for 2190 sqft); 2 houses with 0 bedrooms and 0 bathrooms; 195 houses "renovated before built"; `country` has 1 value, `street` is almost unique, `date` covers only 70 days; `sqft_living = sqft_above + sqft_basement` always; price skew 25.0 vs log(price) skew 0.33.
+- Decision: exploration as a script + a written report (not a notebook), so there's nothing new to install and the findings are a document the mentor can read.
+
 ## Problems and fixes
 
 - **The dataset was committed to Git by mistake.** The first commit was made before `dvc init`/`dvc add`, so `git add .` included `data.csv` and `housedata.zip` (nothing ignored them yet). Fix (before any push): `git rm --cached data/raw/data.csv` (untrack, keep the file), `git rm data/raw/housedata.zip`, then `dvc init --subdir` + `dvc add`, then `git commit --amend` to replace the commit so the CSV is not anywhere in Git history. `dvc add` refuses files that Git already tracks, so untracking had to come first. Lesson: run `dvc add` before the first `git add .`, and check `git status` before every commit.
