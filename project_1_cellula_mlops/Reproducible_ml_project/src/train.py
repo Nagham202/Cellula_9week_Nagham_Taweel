@@ -49,8 +49,9 @@ def make_run_name(model_name, model_params, log_target):
 
 def get_git_info():
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-    changes = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True).stdout
-    # "dirty" means there were uncommitted changes, so the commit alone doesn't describe the code
+    # Only src/ is checked: params are logged separately and data is logged by its md5,
+    # so "dirty" means the code itself had uncommitted changes
+    changes = subprocess.run(["git", "status", "--porcelain", "src"], capture_output=True, text=True).stdout
     return commit, bool(changes.strip())
 
 

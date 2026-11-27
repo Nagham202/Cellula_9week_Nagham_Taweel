@@ -22,6 +22,10 @@
 | 16 | No feature scaling | Trees split one column at a time, so scale doesn't matter. Plain Linear Regression gives the same predictions with or without scaling. |
 | 17 | `train.py` starts the MLflow run and saves its ID to `models/run_id.txt`; `evaluate.py` reopens the same run to add metrics and the plot | Keeps the PDF's train/evaluate split (two DVC stages) while each experiment stays one MLflow run. |
 | 18 | Each run logs tags `git_commit`, `git_dirty`, `raw_data_md5` and `train_data_md5` | Any result can be traced back to the exact code and data version. `git_dirty = True` warns that the code had uncommitted changes. |
+| 19 | DVC pipeline `dvc.yaml` with 3 stages: prepare → train → evaluate. Each stage lists only the params it uses (`prepare` gets `seed` + `prepare`, `train` gets `seed` + `train`) | DVC re-runs a stage only when its own deps or params change. Changing a model setting skips `prepare`. |
+| 20 | `metrics.json` and the plot use `cache: false` (stored in Git); data and models are stored by DVC | Metrics are tiny and useful to see in Git/GitHub and to compare across commits with `dvc metrics diff`. Data and models are large, so DVC keeps them. |
+| 21 | Local DVC remote in a folder **outside** the repo (`~/dvc_storage/cellula_week9`) | Acts like separate storage (as a cloud bucket would) without needing an account. Outside the repo, so Git never sees it. The mentor gets the data from Kaggle and recreates everything with `dvc repro`. |
+| 22 | `git_dirty` tag only checks `src/` | During `dvc exp run`, `params.yaml` and `dvc.lock` are always modified, so checking everything would mark every run dirty. Params are already logged as MLflow params and data by md5, so uncommitted *code* is the case to warn about. |
 
 ## Steps log
 
