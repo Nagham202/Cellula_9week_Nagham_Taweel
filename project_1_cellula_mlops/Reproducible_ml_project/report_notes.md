@@ -28,6 +28,8 @@
 | 22 | `git_dirty` tag only checks `src/` | During `dvc exp run`, `params.yaml` and `dvc.lock` are always modified, so checking everything would mark every run dirty. Params are already logged as MLflow params and data by md5, so uncommitted *code* is the case to warn about. |
 | 23 | Best model: **Gradient Boosting (200 trees, learning rate 0.1, depth 3, log target)**, registered in MLflow as `house_price_model` | Best R² (0.7259) and RMSE ($174,231). Run 4 had a slightly better MAE ($101,948) but worse RMSE, meaning more large errors; run 3 is also simpler and faster (200 vs 500 trees). |
 | 24 | Final data version: **version 2** (`location_column: statezip`); its model is registered as `house_price_model` **version 2** | Better on every metric for the chosen model (R² 0.7259 → 0.7531, MAE $104,242 → $98,852). Zip codes separate cheap and expensive neighborhoods inside the same city. Version 1 stays available through the `data-v1` tag and registry version 1. |
+| 25 | Reproducibility test re-computes the experiment in memory and compares with the saved results (`dvc.lock` md5s, `metrics.json`), instead of re-running `dvc repro --force` | Doesn't create MLflow runs or modify any tracked file; works on any data version. |
+| 26 | `main.py` runs `dvc repro` and prints the metrics | One entry point while DVC stays the only orchestrator, so `dvc.lock` always matches the outputs. Calling the scripts directly would bypass DVC. |
 
 ## Steps log
 
@@ -77,6 +79,12 @@
 - Registered the version 2 model as `house_price_model` version 2 (run `e2cfb6b1...`, `git_dirty = False`), with a description on both registry versions. `load_registered_model.py` (which loads `latest`) now uses version 2.
 - Note: the version 2 MLflow run's `git_commit` tag is `83feff3` (the `data-v1` commit), because the run happened before the `params.yaml` change was committed. The run is still fully traceable: its params show `statezip` and its `train_data_md5` is version 2's (`1069908a...`). Committing the param change first, then running, would make the tag point at the `data-v2` commit.
 
+### Step 7: Reproducibility test, main.py, README
+- `tests/test_reproducibility.py` (2 tests): preprocessing gives exactly the `train.csv`/`test.csv` md5 in `dvc.lock`; re-training gives exactly the metrics in `reports/metrics.json` (tolerance 1e-9). `pytest.ini` adds `src/` to the import path.
+- Results: **2 passed on version 2; 2 passed on version 1** (after `git checkout data-v1 -- config dvc.lock reports` + `dvc checkout`).
+- **Fresh-clone check (what the mentor will do):** new clone with no DVC cache → Kaggle download with `curl` → `python main.py` ran all stages and gave R² 0.7531 / MAE $98,852, identical → `pytest` 2 passed. Only the `run_id.txt` fingerprint in `dvc.lock` changed (new MLflow run ID); data and model fingerprints identical. Version 1 in the fresh clone: `dvc checkout` warns about missing files, `dvc repro` rebuilds them, `train.csv` md5 = `5fa433d8...`, tests pass.
+- `README.md`: setup, data download, running, MLflow UI, experiments, data versions, the test.
+
 ## Problems and fixes
 
 - **The dataset was committed to Git by mistake.** The first commit was made before `dvc init`/`dvc add`, so `git add .` included `data.csv` and `housedata.zip` (nothing ignored them yet). Fix (before any push): `git rm --cached data/raw/data.csv` (untrack, keep the file), `git rm data/raw/housedata.zip`, then `dvc init --subdir` + `dvc add`, then `git commit --amend` to replace the commit so the CSV is not anywhere in Git history. `dvc add` refuses files that Git already tracks, so untracking had to come first. Lesson: run `dvc add` before the first `git add .`, and check `git status` before every commit.
@@ -85,6 +93,7 @@
 - **`mlflow.sklearn.log_model` failed with "untrusted types: sklearn.tree._tree.Tree".** MLflow 3.18 saves sklearn models with *skops*, a safer format than pickle that refuses to load object types it can't verify. Tree models contain such a type. Fix: `skops_trusted_types=["sklearn.tree._tree.Tree"]`, which is safe because we created the model ourselves.
 - **`dvc exp run -S train.model=...` failed** ("Key 'train' is not in struct"). Without a file prefix, `-S` targets `params.yaml` in the project root, but ours is in `config/`. Fix: `-S config/params.yaml:train.model=...`. This is the one extra cost of keeping the PDF's `config/` layout.
 - **All experiment runs were tagged `git_dirty = True`.** The tag was correct: a new helper script (`src/load_registered_model.py`) was in `src/` but not yet committed while the experiments ran (and the Step 5 `dvc repro` ran before the `train.py` fix was committed). Fix: commit everything, then `dvc repro --force` to re-run the winner from a clean commit. The new run (`7560d0eb...`) has `git_dirty = False` and **exactly the same metrics** (R² 0.7259, MAE $104,242), another reproducibility check. This is the run registered as `house_price_model`. Lesson: commit before running experiments.
+- **The version-1 reproducibility test failed at first** when only `params.yaml` and `dvc.lock` were restored: `metrics.json` is stored in Git (`cache: false`), so the test compared version 1's model with version 2's saved metrics. The test was right to fail. Fix: restore the whole experiment record (`git checkout data-v1 -- config dvc.lock reports`).
 - **Linear Regression with log target scored R² = −8.4.** One test house is the largest in the dataset (13,540 sqft; the largest training house is 10,040 sqft), and the model predicted **$32.5M** instead of $2.28M. Reason: with a log target, a straight line in log(price) becomes **exponential** growth in dollars, so outside the training range predictions explode. Without that one house, R² = 0.72. Linear Regression on raw price: R² = 0.69. Tree models don't extrapolate, so they aren't affected. We kept the house (it's a real house, not an error) and report this as a finding.
 
 ## Results
