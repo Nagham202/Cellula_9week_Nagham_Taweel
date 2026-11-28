@@ -1,0 +1,16 @@
+root@linux-lab:~# tracepath -n -m 12 8.8.8.8
+ 1:  172.17.0.1                                            0.076ms 
+ 2:  no reply
+ 3:  no reply
+ 4:  no reply
+ 5:  no reply
+ 6:  no reply
+ 7:  no reply
+ 8:  no reply
+ 9:  no reply
+10:  no reply
+11:  no reply
+12:  no reply
+     Too many hops: pmtu 65535
+     Resume: pmtu 65535 
+

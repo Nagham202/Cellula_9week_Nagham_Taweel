@@ -1,0 +1,17 @@
+root@linux-lab:~# ip route show
+default via 172.17.0.1 dev eth0 
+172.17.0.0/16 dev eth0 proto kernel scope link src 172.17.0.2 
+
+root@linux-lab:~# ip route get 8.8.8.8
+8.8.8.8 via 172.17.0.1 dev eth0 src 172.17.0.2 uid 0 
+    cache 
+
+root@linux-lab:~# ip route add 10.20.0.0/24 via $(ip route | awk '/default/ {print $3}')
+
+root@linux-lab:~# ip route show
+default via 172.17.0.1 dev eth0 
+10.20.0.0/24 via 172.17.0.1 dev eth0 
+172.17.0.0/16 dev eth0 proto kernel scope link src 172.17.0.2 
+
+root@linux-lab:~# ip route del 10.20.0.0/24
+

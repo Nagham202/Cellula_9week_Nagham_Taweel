@@ -1,0 +1,15 @@
+root@linux-lab:~# host example.com
+example.com has address 172.66.147.243
+example.com has address 104.20.23.154
+example.com mail is handled by 0 .
+
+root@linux-lab:~# host -t MX gmail.com
+gmail.com mail is handled by 5 gmail-smtp-in.l.google.com.
+gmail.com mail is handled by 10 alt1.gmail-smtp-in.l.google.com.
+gmail.com mail is handled by 20 alt2.gmail-smtp-in.l.google.com.
+gmail.com mail is handled by 40 alt4.gmail-smtp-in.l.google.com.
+gmail.com mail is handled by 30 alt3.gmail-smtp-in.l.google.com.
+
+root@linux-lab:~# host 8.8.8.8
+8.8.8.8.in-addr.arpa domain name pointer dns.google.
+

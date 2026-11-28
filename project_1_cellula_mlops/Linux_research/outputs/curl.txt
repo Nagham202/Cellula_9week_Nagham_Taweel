@@ -1,0 +1,17 @@
+root@linux-lab:~# curl -sI https://example.com
+HTTP/2 200 
+date: Sat, 28 Nov 2026 17:18:11 GMT
+content-type: text/html; charset=utf-8
+server: cloudflare
+last-modified: Wed, 25 Nov 2026 23:44:53 GMT
+allow: GET, HEAD
+accept-ranges: bytes
+age: 11490
+cf-cache-status: HIT
+cf-ray: a61b07c85aa2e189-MRS
+alt-svc: h3=":443"; ma=86400
+
+
+root@linux-lab:~# curl -s -o /dev/null -w 'status=%{http_code} time=%{time_total}s\n' https://example.com
+status=200 time=0.242622s
+

@@ -1,0 +1,44 @@
+root@linux-lab:~# dig example.com
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> example.com
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 50239
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 0
+
+;; QUESTION SECTION:
+;example.com.			IN	A
+
+;; ANSWER SECTION:
+example.com.		357	IN	A	172.66.147.243
+example.com.		357	IN	A	104.20.23.154
+
+;; Query time: 2 msec
+;; SERVER: 192.168.65.7#53(192.168.65.7) (UDP)
+;; WHEN: Sat Nov 28 17:18:10 UTC 2026
+;; MSG SIZE  rcvd: 83
+
+
+root@linux-lab:~# dig +short example.com
+172.66.147.243
+104.20.23.154
+
+root@linux-lab:~# dig +short MX gmail.com
+5 gmail-smtp-in.l.google.com.
+10 alt1.gmail-smtp-in.l.google.com.
+20 alt2.gmail-smtp-in.l.google.com.
+40 alt4.gmail-smtp-in.l.google.com.
+30 alt3.gmail-smtp-in.l.google.com.
+
+root@linux-lab:~# dig @1.1.1.1 example.com +noall +answer +stats
+example.com.		79	IN	A	104.20.23.154
+example.com.		79	IN	A	172.66.147.243
+;; Query time: 9 msec
+;; SERVER: 1.1.1.1#53(1.1.1.1) (UDP)
+;; WHEN: Sat Nov 28 17:18:10 UTC 2026
+;; MSG SIZE  rcvd: 72
+
+
+root@linux-lab:~# dig -x 8.8.8.8 +short
+dns.google.
+

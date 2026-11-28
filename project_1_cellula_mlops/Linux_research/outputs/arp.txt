@@ -1,0 +1,7 @@
+root@linux-lab:~# ping -c 1 $(ip route | awk '/default/ {print $3}') > /dev/null; arp -n
+Address                  HWtype  HWaddress           Flags Mask            Iface
+172.17.0.1               ether   46:ed:3f:47:2d:dd   C                     eth0
+
+root@linux-lab:~# ip neigh show
+172.17.0.1 dev eth0 lladdr 46:ed:3f:47:2d:dd REACHABLE 
+

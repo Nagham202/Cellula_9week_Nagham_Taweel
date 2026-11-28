@@ -1,0 +1,9 @@
+root@linux-lab:~# hostname
+linux-lab
+
+root@linux-lab:~# hostname -I
+172.17.0.2 
+
+root@linux-lab:~# hostname -f
+linux-lab
+

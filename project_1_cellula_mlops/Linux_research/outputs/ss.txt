@@ -1,0 +1,22 @@
+root@linux-lab:~# ss -tuln
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+tcp   LISTEN 0      1            0.0.0.0:8080      0.0.0.0:*          
+tcp   LISTEN 0      1            0.0.0.0:9000      0.0.0.0:*          
+
+root@linux-lab:~# ss -tan
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      1            0.0.0.0:8080      0.0.0.0:*          
+LISTEN 0      1            0.0.0.0:9000      0.0.0.0:*          
+
+root@linux-lab:~# ss -s
+Total: 6
+TCP:   25 (estab 0, closed 23, orphaned 0, timewait 0)
+
+Transport Total     IP        IPv6
+RAW	  0         0         0        
+UDP	  0         0         0        
+TCP	  2         2         0        
+INET	  2         2         0        
+FRAG	  0         0         0        
+
+

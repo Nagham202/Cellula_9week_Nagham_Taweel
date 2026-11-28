@@ -1,0 +1,12 @@
+root@linux-lab:~# nc -zv localhost 8080
+nc: connect to localhost (::1) port 8080 (tcp) failed: Connection refused
+Connection to localhost (127.0.0.1) 8080 port [tcp/*] succeeded!
+
+root@linux-lab:~# nc -zv localhost 8081
+nc: connect to localhost (::1) port 8081 (tcp) failed: Connection refused
+nc: connect to localhost (127.0.0.1) port 8081 (tcp) failed: Connection refused
+
+root@linux-lab:~# nc -zv -w 3 example.com 80 443
+Connection to example.com (172.66.147.243) 80 port [tcp/*] succeeded!
+Connection to example.com (172.66.147.243) 443 port [tcp/*] succeeded!
+

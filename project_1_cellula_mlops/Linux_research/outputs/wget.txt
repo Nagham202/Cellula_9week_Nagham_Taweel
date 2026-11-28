@@ -1,0 +1,24 @@
+root@linux-lab:~# wget -O /tmp/page.html https://example.com
+--2026-11-28 17:18:11--  https://example.com/
+Resolving example.com (example.com)... 172.66.147.243, 104.20.23.154
+Connecting to example.com (example.com)|172.66.147.243|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Saving to: '/tmp/page.html'
+
+     0K                                                        79.6M=0s
+
+2026-11-28 17:18:11 (79.6 MB/s) - '/tmp/page.html' saved [577]
+
+
+root@linux-lab:~# wget --spider https://example.com
+Spider mode enabled. Check if remote file exists.
+--2026-11-28 17:18:11--  https://example.com/
+Resolving example.com (example.com)... 172.66.147.243, 104.20.23.154
+Connecting to example.com (example.com)|172.66.147.243|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: unspecified [text/html]
+Remote file exists and could contain further links,
+but recursion is disabled -- not retrieving.
+
+

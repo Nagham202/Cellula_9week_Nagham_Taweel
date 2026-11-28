@@ -1,0 +1,6 @@
+root@linux-lab:~# mtr -r -n -c 5 8.8.8.8
+Start: 2026-11-28T17:18:00+0000
+HOST: linux-lab                   Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- 172.17.0.1                 0.0%     5    0.2   0.2   0.2   0.3   0.0
+  2.|-- 8.8.8.8                    0.0%     5   10.5  13.2  10.5  17.8   3.0
+

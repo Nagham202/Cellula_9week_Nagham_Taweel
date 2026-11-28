@@ -1,0 +1,28 @@
+root@linux-lab:~# ping -c 4 8.8.8.8
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=63 time=10.4 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=63 time=14.5 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=63 time=10.7 ms
+64 bytes from 8.8.8.8: icmp_seq=4 ttl=63 time=14.3 ms
+
+--- 8.8.8.8 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3019ms
+rtt min/avg/max/mdev = 10.424/12.486/14.519/1.917 ms
+
+root@linux-lab:~# ping -c 3 -i 0.5 google.com
+PING google.com (142.251.209.110) 56(84) bytes of data.
+64 bytes from ncmrsa-ag-in-f14.1e100.net (142.251.209.110): icmp_seq=1 ttl=63 time=52.9 ms
+64 bytes from ncmrsa-ag-in-f14.1e100.net (142.251.209.110): icmp_seq=2 ttl=63 time=49.0 ms
+64 bytes from ncmrsa-ag-in-f14.1e100.net (142.251.209.110): icmp_seq=3 ttl=63 time=52.0 ms
+
+--- google.com ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 49.036/51.309/52.851/1.641 ms
+
+root@linux-lab:~# ping -c 2 -W 1 10.255.255.1
+PING 10.255.255.1 (10.255.255.1) 56(84) bytes of data.
+
+--- 10.255.255.1 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1003ms
+
+
